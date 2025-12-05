@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Login</title>
+    <!-- Include Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f7f7f7;
+        }
+    </style>
+</head>
+<body class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="container max-w-lg p-6 bg-white rounded shadow-md">
+        <h2 class="text-center mb-4 text-3xl font-semibold text-blue-600">Doctor Login</h2>
+
+        <!-- Doctor Login Form -->
+        <form method="POST" onsubmit="return validateForm()">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control" id="email" placeholder="Enter your email" required>
+                <small id="emailError" class="text-danger"></small>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" id="password" placeholder="Enter your password" required>
+                <small id="passwordError" class="text-danger"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-full">Login</button>
+        </form>
+
+        <!-- JavaScript Alert for Errors -->
+        {% if alert %}
+            <div class="alert alert-danger mt-3" role="alert">
+                {{ alert }}
+            </div>
+        {% endif %}
+
+        <div class="text-center mt-3">
+            <p class="text-sm text-gray-600">Don't have an account? <a href="/reg/" class="text-blue-600 hover:text-blue-800">Register here</a></p>
+        </div>
+    </div>
+
+    <!-- JavaScript Validation -->
+    <script>
+        function validateForm() {
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            let emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            let valid = true;
+
+            // Validate email
+            if (!emailRegex.test(email)) {
+                document.getElementById("emailError").innerText = "Invalid email format";
+                valid = false;
+            } else {
+                document.getElementById("emailError").innerText = "";
+            }
+
+            // Validate password length
+            if (password.length < 8) {
+                document.getElementById("passwordError").innerText = "Password must be at least 8 characters long";
+                valid = false;
+            } else {
+                document.getElementById("passwordError").innerText = "";
+            }
+
+            return valid;  // Prevent form submission if validation fails
+        }
+    </script>
+
+    <!-- Include Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

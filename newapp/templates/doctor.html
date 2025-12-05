@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .doctor-profile {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+        .doctor-profile img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .doctor-profile h2 {
+            margin: 10px 0 5px;
+            font-size: 22px;
+            color: #333;
+        }
+        .doctor-profile p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .book-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #0f88d3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .book-button:hover {
+            background-color: #085b7e;
+        }
+    </style>
+</head>
+<body>
+    <div class="doctor-profile">
+        <img src="https://via.placeholder.com/100" alt="Doctor Image">
+        <h2>{{ doctor.full_name }}</h2>
+        <p>Specialization: {{ doctor.specialization }}</p>
+        <p>Experience: {{ doctor.experience }} years</p>
+        <p>Email: {{ doctor.email }}</p>
+        <p>Phone: {{ doctor.phone }}</p>
+        <a href="#" class="book-button">Book Appointment</a>
+    </div>
+</body>
+</html>

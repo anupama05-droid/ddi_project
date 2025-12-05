@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Performance Report</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+
+  
+    <div class="container mx-auto p-6">
+        <h2 class="text-2xl font-bold text-center mb-6"><i class="fas fa-chart-line"></i> Doctor Performance Report</h2>
+
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
+                <thead>
+                    <tr class="bg-blue-500 text-white">
+                        <th class="py-3 px-4 border">Doctor</th>
+                        <th class="py-3 px-4 border">Total Bookings</th>
+                        <th class="py-3 px-4 border">Total Revenue</th>
+                        <th class="py-3 px-4 border">Average Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doctor in doctor_stats %}
+                    <tr class="text-center border-b">
+                        <td class="py-3 px-4 border">{{ doctor.doctor__full_name }}</td>
+                        <td class="py-3 px-4 border">{{ doctor.total_bookings }}</td>
+                        <td class="py-3 px-4 border">₹{{ doctor.total_revenue|default:"0" }}</td>
+                        <td class="py-3 px-4 border">
+                            {% if doctor.avg_rating %}
+                                <span class="text-yellow-500">
+                                    {% for _ in "12345"|slice:doctor.avg_rating %}★{% endfor %}
+                                </span>
+                                ({{ doctor.avg_rating|floatformat:1 }})
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-gray-500">No data available</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <style>
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+    </style>
+
+
+
+</body>
+</html>

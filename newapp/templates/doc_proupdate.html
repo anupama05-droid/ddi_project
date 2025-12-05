@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Doctor Profile</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f7f7f7;
+        }
+    </style>
+</head>
+<body class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="container max-w-lg p-6 bg-white rounded shadow-md">
+        <h2 class="text-center mb-4 text-3xl font-semibold text-blue-600">Update Profile</h2>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label text-gray-700">Full Name</label>
+                <input type="text" name="full_name" class="form-control" value="{{ doc.full_name }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-gray-700">Email Address</label>
+                <input type="email" name="email" class="form-control" value="{{ doc.email }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-gray-700">Phone Number</label>
+                <input type="text" name="phone" class="form-control" value="{{ doc.phone }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-gray-700">Specialization</label>
+                <input type="text" name="specialization" class="form-control" value="{{ doc.specialization }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-gray-700">Experience (Years)</label>
+                <input type="number" name="experience" class="form-control" value="{{ doc.experience }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-gray-700">License Number</label>
+                <input type="text" name="license_no" class="form-control" value="{{ doc.license_no }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-gray-700">Certificate</label>
+                <input type="file" name="certificate" class="form-control">
+                {% if doc.certificate %}
+                    <a href="{{ doc.certificate.url }}" target="_blank" class="btn btn-info mt-2">View Current Certificate</a>
+                    {% else %}
+        <p class="text-sm text-gray-600 mt-1">No certificate uploaded</p>
+                {% endif %}
+            </div>
+
+            <div class="d-flex justify-content-between mt-3">
+                <button type="submit" class="btn btn-primary w-full py-2">Update Profile</button>
+            </div>
+        </form>
+
+        <!-- Back to Profile Link -->
+        <div class="text-center mt-3">
+            <a href="{% url 'profile_doctor' %}" class="text-blue-600 hover:text-blue-800">Back to Profile</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

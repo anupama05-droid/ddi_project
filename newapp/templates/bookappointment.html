@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Book an Appointment</h2>
+        <form method="POST" onsubmit="return validateForm()">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="patient_name">Patient Name</label>
+                <input type="text" class="form-control" id="patient_name" name="patient_name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" class="form-control" id="age" name="age" required>
+                <small class="text-danger" id="ageError" style="display: none;">Age must be between 1 and 99.</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone_number">Phone Number</label>
+                <input type="text" class="form-control" id="phone_number" name="phone_number" required>
+                <small class="text-danger" id="phoneError" style="display: none;">Phone number must be exactly 10 digits.</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select class="form-control" id="gender" name="gender">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" class="form-control" id="location" name="location" required>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Appointment Date</label>
+                <input type="date" class="form-control" id="date" name="date" required>
+                <small class="text-danger" id="dateError" style="display: none;">Appointment date cannot be in the past!</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="time">Appointment Time</label>
+                <input type="time" class="form-control" id="time" name="time" required>
+            </div>
+
+            <div class="form-group">
+                <label for="doctor_name">Select Doctor</label>
+                <select class="form-control" id="doctor_name" name="doctor_name" required>
+                    {% for doctor in doctor %}
+                        <option value="{{ doctor.id }}">{{ doctor.full_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary mt-2">Book Appointment</button>
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            let valid = true;
+
+            // Validate Appointment Date (Should not be in the past)
+            const dateInput = document.getElementById("date");
+            const dateError = document.getElementById("dateError");
+            const selectedDate = new Date(dateInput.value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0); // Remove time part to compare dates properly
+
+            if (selectedDate < today) {
+                dateError.style.display = "block";
+                valid = false;
+            } else {
+                dateError.style.display = "none";
+            }
+
+            // Validate Age (Must be 1 or 2-digit number)
+            const ageInput = document.getElementById("age");
+            const ageError = document.getElementById("ageError");
+            if (ageInput.value < 1 || ageInput.value > 99) {
+                ageError.style.display = "block";
+                valid = false;
+            } else {
+                ageError.style.display = "none";
+            }
+
+            // Validate Phone Number (Must be exactly 10 digits)
+            const phoneInput = document.getElementById("phone_number");
+            const phoneError = document.getElementById("phoneError");
+            const phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(phoneInput.value)) {
+                phoneError.style.display = "block";
+                valid = false;
+            } else {
+                phoneError.style.display = "none";
+            }
+
+            return valid; // If all validations pass, allow form submission
+        }
+
+        // Set minimum date to today to prevent selecting past dates
+        document.addEventListener("DOMContentLoaded", function () {
+            const today = new Date().toISOString().split("T")[0];
+            document.getElementById("date").setAttribute("min", today);
+        });
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

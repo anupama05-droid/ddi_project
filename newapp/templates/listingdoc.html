@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor List</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .doctor-card {
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+        .doctor-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <h2 class="text-center text-3xl font-semibold text-blue-600 mb-4">Doctor List</h2>
+        <div class="row">
+            {% for doctor in doctor %}
+            <div class="col-md-4 mb-4">
+                <div class="doctor-card p-4 bg-white rounded text-center">
+                    
+                    <h4 class="text-lg font-semibold">{{ doctor.full_name }}</h4>
+                    <p class="text-gray-600">{{ doctor.specialization }}</p>
+                    <p class="text-gray-500">Experience: {{ doctor.experience }} years</p>
+                    <p class="text-gray-500">📧 {{ doctor.email }}</p>
+                    <p class="text-gray-500">📞 {{ doctor.phone }}</p>
+                    <a href="{% url 'bookappointment' %}" class="btn btn-primary mt-2">Book Appointment</a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-danger">No doctors found.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

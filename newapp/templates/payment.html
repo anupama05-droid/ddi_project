@@ -1,0 +1,93 @@
+<!-- payment.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        .payment-container {
+            text-align: center;
+            margin-top: 50px;
+        }.oz
+        .pay-button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .pay-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <h2>Complete Your Payment</h2>
+        <p>Amount to pay: ₹500</p>
+        <button id="payButton" class="pay-button">Pay Now</button>
+    </div>
+
+    <script>
+        document.getElementById('payButton').onclick = function(e) {
+            e.preventDefault();
+            
+            var options = {
+                "key": "{{ razor_key }}",
+                "amount": "{{ amount }}",
+                "currency": "{{ currency }}",
+                "name": "Medical Appointment",
+                "description": "Appointment Payment",
+                "order_id": "{{ order_id }}",
+                "handler": function (response) {
+                    // Show loading state
+                    document.getElementById('payButton').disabled = true;
+                    document.getElementById('payButton').textContent = 'Processing...';
+
+                    // Send payment details to server
+                    fetch("{{ callback_url }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            razorpay_payment_id: response.razorpay_payment_id,
+                            razorpay_order_id: response.razorpay_order_id,
+                            razorpay_signature: response.razorpay_signature
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 'Success') {
+                            alert('Payment successful!');
+                            window.location.href = data.redirect_url;
+                        } else {
+                            alert('Payment failed: ' + (data.error || 'Unknown error'));
+                            document.getElementById('payButton').disabled = false;
+                            document.getElementById('payButton').textContent = 'Pay Now';
+                        }
+                    })
+                    .catch(error => {
+                        alert('Error processing payment. Please try again.');
+                        document.getElementById('payButton').disabled = false;
+                        document.getElementById('payButton').textContent = 'Pay Now';
+                    });
+                },
+                "prefill": {
+                    "name": "{{ appointment.patient_name }}",
+                    "email": "{{ appointment.email }}",
+                    "contact": "{{ appointment.phone_number }}"
+                },
+                "theme": {
+                    "color": "#007bff"
+                }
+            };
+            
+            var rzp1 = new Razorpay(options);
+            rzp1.open();
+        };
+    </script>
+</body>
+</html>

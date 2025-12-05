@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Medicine Detector</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f5f6fa; display:flex; justify-content:center; padding:40px; }
+    .card { width:520px; background:#fff; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.08); padding:20px; }
+    h2 { margin-top:0; color:#333; }
+    .preview { width:100%; height:300px; border:1px dashed #ddd; display:flex; align-items:center; justify-content:center; margin-bottom:10px; background:#fafafa; }
+    .preview img { max-width:100%; max-height:100%; object-fit:contain; }
+    .controls { display:flex; gap:10px; align-items:center; margin-bottom:10px; }
+    input[type=file] { display:block; }
+    button { background:#4e73df; color:#fff; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; }
+    .result { margin-top:10px; padding:10px; background:#eef2ff; border-radius:8px; min-height:48px; white-space:pre-wrap; }
+    .error { background:#ffecec; color:#cc0000; padding:10px; border-radius:8px; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Medicine Identifier</h2>
+    <div class="preview" id="preview">No image selected</div>
+
+    <div class="controls">
+      <input id="imageInput" type="file" accept="image/*">
+      <button id="sendBtn">Detect</button>
+      <button id="speakBtn">🔊 Speak Result</button>
+    </div>
+
+    <div id="status" class="result">Result will appear here.</div>
+    <div id="err" class="error" style="display:none"></div>
+  </div>
+
+  <script>
+    const imageInput = document.getElementById("imageInput");
+    const preview = document.getElementById("preview");
+    const sendBtn = document.getElementById("sendBtn");
+    const statusDiv = document.getElementById("status");
+    const errDiv = document.getElementById("err");
+    const speakBtn = document.getElementById("speakBtn");
+    let lastReply = "";
+
+    imageInput.addEventListener("change", () => {
+      errDiv.style.display = "none";
+      statusDiv.textContent = "Ready to detect.";
+      const file = imageInput.files[0];
+      if (!file) {
+        preview.innerHTML = "No image selected";
+        return;
+      }
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      preview.innerHTML = "";
+      preview.appendChild(img);
+    });
+
+    sendBtn.addEventListener("click", () => {
+      const file = imageInput.files[0];
+      if (!file) {
+        errDiv.style.display = "block";
+        errDiv.textContent = "Please choose an image first.";
+        return;
+      }
+      errDiv.style.display = "none";
+      statusDiv.textContent = "Uploading image and detecting...";
+
+      const form = new FormData();
+      form.append("image", file);
+
+      fetch("{% url 'detect_api' %}", {
+        method: "POST",
+        body: form,
+        headers: {
+          // No need to set Content-Type; browser sets multipart/form-data with boundary
+          "X-CSRFToken": "{{ csrf_token }}"
+        },
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.reply) {
+          lastReply = data.reply;
+          statusDiv.textContent = data.reply;
+          errDiv.style.display = "none";
+          // Auto-speak
+          speakText(data.reply);
+        } else if (data.error) {
+          statusDiv.textContent = "Error";
+          errDiv.style.display = "block";
+          errDiv.textContent = typeof data.error === "string" ? data.error : JSON.stringify(data.error);
+        } else {
+          statusDiv.textContent = "Unknown response";
+          errDiv.style.display = "block";
+          errDiv.textContent = JSON.stringify(data);
+        }
+      })
+      .catch(err => {
+        statusDiv.textContent = "Request failed";
+        errDiv.style.display = "block";
+        errDiv.textContent = err.toString();
+      });
+    });
+
+    speakBtn.addEventListener("click", () => {
+      if (!lastReply) {
+        speakText("No result available to speak.");
+      } else {
+        speakText(lastReply);
+      }
+    });
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 1;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      } else {
+        alert("Text-to-speech not supported in this browser.");
+      }
+    }
+  </script>
+</body>
+</html>

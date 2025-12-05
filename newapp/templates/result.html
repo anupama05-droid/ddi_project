@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Interaction Result</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f6f8fa;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      max-width: 800px;
+      width: 100%;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 26px;
+      text-align: center;
+      color: #2c3e50;
+    }
+    h3 {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #34495e;
+    }
+    .meta {
+      margin-bottom: 18px;
+      padding: 12px;
+      background: #ecf5ff;
+      border-left: 4px solid #3498db;
+      border-radius: 6px;
+      font-size: 15px;
+      color: #2c3e50;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+    ul li {
+      margin-bottom: 6px;
+      font-size: 15px;
+      color: #2c3e50;
+    }
+    pre {
+      background: #f7f7f7;
+      padding: 14px;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.4;
+      border: 1px solid #e0e0e0;
+    }
+    form {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+    }
+    form input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    form button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #3498db;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    form button:hover {
+      background: #2980b9;
+    }
+    .note {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #c0392b;
+      background: #fdecea;
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+    .link {
+      margin-top: 18px;
+      display: inline-block;
+      text-decoration: none;
+      color: #3498db;
+      font-weight: 600;
+    }
+    .link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Interaction Report</h1>
+
+    <div class="meta">
+      <strong>Patient:</strong> {{ submission.name }} &nbsp; | &nbsp;
+      <strong>Age:</strong> {{ submission.age }} &nbsp; | &nbsp;
+      <strong>Gender:</strong> {{ submission.get_gender_display }}
+    </div>
+
+    <h3>Medicines</h3>
+    <ul>
+      {% for m in submission.medicines_list %}
+        <li>{{ m|title }}</li>
+      {% empty %}
+        <li>No medicines listed.</li>
+      {% endfor %}
+    </ul>
+
+    <h3>Output</h3>
+    <pre>{{ groq_body }}</pre>
+
+    <h3>ML Summary</h3>
+    <pre>{{ report.ml_summary }}</pre>
+
+    <h3>Add a New Medicine to Check</h3>
+    <form method="post" action="{% url 'add_new_med' submission.id %}">
+      {% csrf_token %}
+      <input type="text" name="new_med" placeholder="New medicine name" required>
+      <button type="submit">Add &amp; Check</button>
+    </form>
+
+    <p class="note">
+      <strong>Important:</strong> This is an assistive tool. Consult a clinician or pharmacist for final decisions.
+    </p>
+    <a class="link" href="{% url 'home' %}">Start a New Submission</a>
+  </div>
+</body>
+</html>

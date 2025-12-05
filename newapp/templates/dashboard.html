@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Online Therapy Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            height: 100vh;
+            background-color: #343a40;
+            color: white;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            display: block;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar">
+                <h3 class="p-3">Admin Dashboard</h3>
+                <a href="/userlist/">Manage Users</a>
+                <a href="/doctor_list/">Manage Doctors</a>
+                <a href="/feedbacklist/">Manage Feedbacks</a>
+                <a href="/payhistory/">Transactions</a>
+                <a href="/admin_report/">Analytics</a>
+                <a href="/logout/">Logout</a>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">Welcome, Admin</h1>
+                </div>
+
+                <section id="users" class="mb-5">
+                    <h2>Manage Users</h2>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>John Doe</td>
+                                <td>john@example.com</td>
+                                <td>Therapist</td>
+                                <td><button class="btn btn-sm btn-warning">Edit</button> <button class="btn btn-sm btn-danger">Delete</button></td>
+                            </tr>
+                            <!-- More rows here -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="appointments" class="mb-5">
+                    <h2>Manage Appointments</h2>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Client</th>
+                                <th>Therapist</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Jane Smith</td>
+                                <td>Dr. John Doe</td>
+                                <td>2025-01-30</td>
+                                <td>Scheduled</td>
+                                <td><button class="btn btn-sm btn-success">Reschedule</button> <button class="btn btn-sm btn-danger">Cancel</button></td>
+                            </tr>
+                            <!-- More rows here -->
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="analytics" class="mb-5">
+                    <h2>Analytics</h2>
+                    <p>Placeholder for analytics charts and data.</p>
+                </section>
+
+                <section id="settings" class="mb-5">
+                    <h2>Settings</h2>
+                    <p>Placeholder for platform settings configuration.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

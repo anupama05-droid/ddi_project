@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medicine Identification</title>
+</head>
+<body>
+    <h2>Medicine Identification Result</h2>
+
+    {% if medicine %}
+        <p><strong>Medicine Name:</strong> {{ medicine }}</p>
+        <p><strong>Usage:</strong> {{ usage }}</p>
+    {% else %}
+        <p>No medicine identified.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'upload_image' %}">Upload Another Image</a>
+</body>
+</html>

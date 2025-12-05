@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback List</title>
+    <style>
+        /* Basic styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .btn {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn:hover {
+            background-color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Feedback List</h1>
+
+    <h2>User Feedback</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Feedback</th>
+                <th>Rating</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for feedback in feedback_users %}
+            <tr>
+                <td>{{ feedback.user.username }}</td>
+                <td>{{ feedback.feedback_text }}</td>
+                <td>{{ feedback.get_rating_display }}</td>
+                <td>
+                    <a href="{% url 'delfeed_user' feedback.id %}" class="btn">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Doctor Feedback</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Doctor</th>
+                <th>Feedback</th>
+                <th>Rating</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for feedback in feedback_doctors %}
+            <tr>
+                <td>{{ feedback.doctor.username }}</td>
+                <td>{{ feedback.feedback_text }}</td>
+                <td>{{ feedback.get_rating_display }}</td>
+                <td>
+                    <a href="{% url 'delfeed_doc' feedback.id %}" class="btn">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
